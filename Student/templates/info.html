@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>College Name: {{ clg_info.clg_name }}</h2>
+    <p>Principal: {{clg_info.Principal}}</p>
+    <p>Est Year: {{clg_info.est_year}}</p>
+    <p>Address: {{clg_info.address}}</p>
+<hr>
+    <h1>List of {{ clg_info.clg_name }} Student</h1>
+    {% for std in clg_info.colleges.all %}
+    <h3>{{std.name}}</h3>
+    {% endfor %}
+</body>
+</html>

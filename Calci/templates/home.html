@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style1.css' %}">
+</head>
+<body>
+
+    <div class="calculator">
+        <h1>Simple Calculator</h1>
+
+    <form action="result" method="POST">
+        {% csrf_token %}
+        
+        <label>1st Number</label>
+        <input type="number" name="Num 1" placeholder="Enter First Number" step="any" required<br><br><br>
+        
+        <label>2st Number</label>
+            <input type="number" name="Num 2" placeholder="Enter Second Number"><br><br>
+
+
+        <div class="button">
+            <input type="submit" name="add" value="ADD">
+            <input type="submit" name="sub" value="SUB">
+            <input type="submit" name="mul" value="MUL">
+            <input type="submit" name="div" value="DIV">
+            <input type="submit" name="mod" value="MOD">
+            <input type="submit" name="expo" value="EXPO">
+        </div>
+        
+    </form>
+    </div>
+    
+  
+</body>
+</html>

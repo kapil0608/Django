@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>This is index Page</h1>
+    <h1>My name is {{ name }}</h1>
+    <hr>
+    <h1>list of Cities : </h1>
+    {% for city in cities %}
+        <h3>{{ forloop.counter }}.{{ city }}</h3>
+    {% endfor %}
+    <h1>List of Students:</h1>
+    <table border="2" cellpadding="10px">
+        <tr>
+            <th>S.No</th>
+            <th>NAME</th>
+            <th>DEGREE</th>
+            <th>STREAM</th>
+            <th>MARKS</th>
+            <th>ADDRESS</th>
+            <th>SKILLS</th>
+            <th>YOP</th>
+            <th>GRADE</th>
+        </tr>
+        {% for std in student_details %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ std.name }}</td>
+            <td>{{ std.degree }}</td>
+            <td>{{ std.stream }}</td>
+            <td>{{ std.marks }}</td>
+            <td>{{ std.address }}</td>
+            <td>{{ std.skills }}</td>
+            <td>{{ std.YOP }}</td>
+            <td>{{ std.grade}}</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <h1>Student who scored less then 75 marks</h1>
+    <table border="2" cellpadding="10">
+        <tr>
+            <th>S.NO</th>
+            <th>NAME</th>
+            <th>DEGREE</th>
+            <th>STREAM</th>
+            <th>MARKS</th>
+            <th>ADDRESS</th>
+            <th>SKILLS</th>
+            <th>YOP</th>
+            <th>GRADE</th>
+        </tr>
+        {% for std in student_details %}
+            {% if std.marks <= 75 %}
+        <tr>
+            <td>{{ forloop.counter}}</td>
+            <td>{{ std.name}}</td>
+            <td>{{std.degree}}</td>
+            <td>{{std.stream}}</td>
+            <td>{{std.marks}}</td>
+            <td>{{std.address}}</td>
+            <td>{{std.skills}}</td>
+            <td>{{std.YOP}}</td>
+            <td>{{std.grade}}</td>
+        </tr>
+            {% endif %}
+        {% endfor %}
+    
+
+    </table>
+
+
+</body>
+</html>
